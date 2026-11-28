@@ -16,7 +16,7 @@ async def main():
     @dp.message(CommandStart())
     async def start(message: Message):
         await message.answer(
-            "🎮 Добро пожаловать в GOOD MILLOYIN!\n\n"
+            "🎮 Добро пожаловать в GOOD MILLOVIN!\n\n"
             "Бот успешно запущен!"
         )
 
