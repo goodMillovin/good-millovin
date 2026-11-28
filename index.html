@@ -1,0 +1,328 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Good Millovin</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#090909;color:white;
+
+ font-family:Arial,sans-serif;padding:20px;
+
+}
+
+header{text-align:center;padding:25px 0}
+
+.logo{font-size:32px;font-weight:bold;color:#f5c542}
+
+.subtitle{color:#999;margin-top:8px}
+
+.balance{
+
+ background:linear-gradient(135deg,#242424,#111);
+
+ border:1px solid #55451e;border-radius:20px;
+
+ padding:25px;text-align:center;margin:15px 0;
+
+}
+
+.balance small{color:#aaa}
+
+.amount{font-size:38px;color:#f5c542;margin:12px}
+
+button{
+
+ background:#e9b936;color:#111;border:0;
+
+ border-radius:12px;padding:14px;
+
+ font-size:16px;font-weight:bold;cursor:pointer;
+
+}
+
+.card{
+
+ background:#191919;border:1px solid #303030;
+
+ border-radius:16px;padding:18px;margin:12px 0;
+
+}
+
+h2{font-size:19px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.grid .card{text-align:center}
+
+.grid button{width:100%;margin-top:10px}
+
+nav{
+
+ position:fixed;bottom:0;left:0;right:0;
+
+ background:#171717;display:flex;
+
+ justify-content:space-around;padding:14px 4px;
+
+ border-top:1px solid #333;
+
+}
+
+nav button{
+
+ background:transparent;color:#aaa;
+
+ font-size:12px;padding:8px 4px;
+
+}
+
+nav button.active{color:#f5c542}
+
+main{padding-bottom:85px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.muted{color:#999;font-size:14px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">GOOD MILLOVIN</div>
+
+ <div class="subtitle">Добро пожаловать в приложение</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+ <div class="balance">
+
+  <small>ТВОЙ БАЛАНС</small>
+
+  <div class="amount"><span id="balance">1000</span> GM</div>
+
+  <small>Виртуальные монеты</small>
+
+ </div>
+
+ <div class="card">
+
+  <h2>🎁 Ежедневный бонус</h2>
+
+  <p class="muted">Забирай награду каждый день!</p>
+
+  <button onclick="bonus()">Получить бонус +100 GM</button>
+
+ </div>
+
+ <h2>⭐ Игры</h2>
+
+ <div class="grid">
+
+  <div class="card">
+
+   <h2>🎯 Кликер</h2>
+
+   <p class="muted">Нажимай и собирай GM</p>
+
+   <button onclick="earn()">Играть</button>
+
+  </div>
+
+  <div class="card">
+
+   <h2>🎁 Сюрприз</h2>
+
+   <p class="muted">Получи виртуальную награду</p>
+
+   <button onclick="reward()">Открыть</button>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="bonuses" class="page">
+
+ <h2>🎁 Бонусы</h2>
+
+ <div class="card">
+
+  <h2>Ежедневный подарок</h2>
+
+  <p class="muted">100 виртуальных GM</p>
+
+  <button onclick="bonus()">Забрать</button>
+
+ </div>
+
+</section>
+
+<section id="referral" class="page">
+
+ <h2>👥 Реферальная система</h2>
+
+ <div class="card">
+
+  <p>Твой код приглашения:</p>
+
+  <h2 id="refcode">MILLOVIN</h2>
+
+  <button onclick="copyCode()">Скопировать код</button>
+
+ </div>
+
+</section>
+
+<section id="vip" class="page">
+
+ <h2>👑 VIP-клуб</h2>
+
+ <div class="card">
+
+  <h2>VIP Silver</h2>
+
+  <p class="muted">Первый уровень участника</p>
+
+ </div>
+
+ <div class="card">
+
+  <h2>VIP Gold</h2>
+
+  <p class="muted">Продвинутый уровень участника</p>
+
+ </div>
+
+</section>
+
+<section id="profile" class="page">
+
+ <h2>👤 Профиль</h2>
+
+ <div class="card">
+
+  <p>Игрок Good Millovin</p>
+
+  <p>Статус: Участник</p>
+
+  <p>Валюта: GM</p>
+
+ </div>
+
+ <div class="card">
+
+  <h2>⚙️ Админ-панель</h2>
+
+  <p class="muted">Пока демонстрационный интерфейс.</p>
+
+ </div>
+
+</section>
+
+</main>
+
+<nav>
+
+ <button class="active" onclick="showPage('home',this)">🏠<br>Главная</button>
+
+ <button onclick="showPage('bonuses',this)">🎁<br>Бонусы</button>
+
+ <button onclick="showPage('referral',this)">👥<br>Друзья</button>
+
+ <button onclick="showPage('vip',this)">👑<br>VIP</button>
+
+ <button onclick="showPage('profile',this)">👤<br>Профиль</button>
+
+</nav>
+
+<script>
+
+let coins=1000;
+
+let bonusUsed=false;
+
+function update(){
+
+ document.getElementById('balance').textContent=coins;
+
+}
+
+function earn(){
+
+ coins+=10;update();
+
+ alert('Ты получил 10 GM!');
+
+}
+
+function bonus(){
+
+ if(bonusUsed){alert('Бонус уже получен!');return;}
+
+ coins+=100;bonusUsed=true;update();
+
+ alert('Получено 100 GM!');
+
+}
+
+function reward(){
+
+ coins+=25;update();
+
+ alert('Твой подарок: 25 GM!');
+
+}
+
+function showPage(id,btn){
+
+ document.querySelectorAll('.page').forEach(
+
+ p=>p.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('nav button').forEach(
+
+ b=>b.classList.remove('active'));
+
+ btn.classList.add('active');
+
+}
+
+function copyCode(){
+
+ navigator.clipboard.writeText('MILLOVIN');
+
+ alert('Код скопирован!');
+ }
+
+</script>
+
+</body>
+
+</html>
