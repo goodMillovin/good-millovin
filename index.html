@@ -10,95 +10,45 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Good Millovin</title>
+<meta name="theme-color" content="#10151d">
+
+<title>GOOD MILLOVIN</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;padding:24px 16px;background:#10151d;color:#eef4fa;font-family:Arial,sans-serif}
 
- margin:0;background:#090909;color:white;
+.app{max-width:480px;margin:auto}
 
- font-family:Arial,sans-serif;padding:20px;
+.logo{text-align:center;font-size:27px;font-weight:900;letter-spacing:3px;margin:25px 0 7px;background:linear-gradient(90deg,#fff,#72d9ff,#9daabd);-webkit-background-clip:text;color:transparent}
 
-}
+.subtitle{text-align:center;color:#7e91a7;font-size:11px;letter-spacing:4px;margin-bottom:28px}
 
-header{text-align:center;padding:25px 0}
+.panel{background:linear-gradient(145deg,#202a38,#151c27);border:1px solid #34475b;border-radius:20px;padding:20px;margin-bottom:16px}
 
-.logo{font-size:32px;font-weight:bold;color:#f5c542}
+.balance-title{color:#91a7bd;font-size:13px}
 
-.subtitle{color:#999;margin-top:8px}
+.balance{font-size:34px;font-weight:bold;margin-top:9px;color:#75d9ff}
 
-.balance{
-
- background:linear-gradient(135deg,#242424,#111);
-
- border:1px solid #55451e;border-radius:20px;
-
- padding:25px;text-align:center;margin:15px 0;
-
-}
-
-.balance small{color:#aaa}
-
-.amount{font-size:38px;color:#f5c542;margin:12px}
-
-button{
-
- background:#e9b936;color:#111;border:0;
-
- border-radius:12px;padding:14px;
-
- font-size:16px;font-weight:bold;cursor:pointer;
-
-}
-
-.card{
-
- background:#191919;border:1px solid #303030;
-
- border-radius:16px;padding:18px;margin:12px 0;
-
-}
-
-h2{font-size:19px}
+.section-title{font-size:17px;font-weight:bold;margin:24px 2px 13px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-.grid .card{text-align:center}
+button{border:1px solid #344b61;background:linear-gradient(145deg,#263548,#192331);color:#eaf5ff;border-radius:16px;min-height:85px;padding:15px 8px;font-size:15px;font-weight:bold;cursor:pointer}
 
-.grid button{width:100%;margin-top:10px}
+button:active{transform:scale(.97)}
 
-nav{
+button span{display:block;font-size:25px;margin-bottom:9px}
 
- position:fixed;bottom:0;left:0;right:0;
+.wide{width:100%;min-height:55px;margin-top:12px;background:linear-gradient(90deg,#176a91,#299cc5);border:0}
 
- background:#171717;display:flex;
+.profile{color:#91a7bd;font-size:13px;line-height:1.8}
 
- justify-content:space-around;padding:14px 4px;
-
- border-top:1px solid #333;
-
-}
-
-nav button{
-
- background:transparent;color:#aaa;
-
- font-size:12px;padding:8px 4px;
-
-}
-
-nav button.active{color:#f5c542}
-
-main{padding-bottom:85px}
-
-.page{display:none}
-
-.page.active{display:block}
-
-.muted{color:#999;font-size:14px}
+.footer{text-align:center;color:#607387;font-size:11px;margin-top:30px}
 
 </style>
 
@@ -106,220 +56,101 @@ main{padding-bottom:85px}
 
 <body>
 
-<header>
+<main class="app">
 
- <div class="logo">GOOD MILLOVIN</div>
+<div class="logo">GOOD MILLOVIN</div>
 
- <div class="subtitle">Добро пожаловать в приложение</div>
+<div class="subtitle">DIGITAL WORLD</div>
 
-</header>
+<section class="panel">
 
-<main>
+<div class="balance-title">ТВОЙ БАЛАНС</div>
 
-<section id="home" class="page active">
+<div class="balance">⭐ <span id="balance">0</span></div>
 
- <div class="balance">
-
-  <small>ТВОЙ БАЛАНС</small>
-
-  <div class="amount"><span id="balance">1000</span> GM</div>
-
-  <small>Виртуальные монеты</small>
-
- </div>
-
- <div class="card">
-
-  <h2>🎁 Ежедневный бонус</h2>
-
-  <p class="muted">Забирай награду каждый день!</p>
-
-  <button onclick="bonus()">Получить бонус +100 GM</button>
-
- </div>
-
- <h2>⭐ Игры</h2>
-
- <div class="grid">
-
-  <div class="card">
-
-   <h2>🎯 Кликер</h2>
-
-   <p class="muted">Нажимай и собирай GM</p>
-
-   <button onclick="earn()">Играть</button>
-
-  </div>
-
-  <div class="card">
-
-   <h2>🎁 Сюрприз</h2>
-
-   <p class="muted">Получи виртуальную награду</p>
-
-   <button onclick="reward()">Открыть</button>
-
-  </div>
-
- </div>
+<div class="profile" id="username">Добро пожаловать!</div>
 
 </section>
 
-<section id="bonuses" class="page">
+<div class="section-title">Главное меню</div>
 
- <h2>🎁 Бонусы</h2>
+<div class="grid">
 
- <div class="card">
+<button onclick="showPage('games')"><span>🎮</span>Игры</button>
 
-  <h2>Ежедневный подарок</h2>
+<button onclick="showPage('cases')"><span>🎁</span>Кейсы</button>
 
-  <p class="muted">100 виртуальных GM</p>
+<button onclick="showPage('nft')"><span>💎</span>NFT</button>
 
-  <button onclick="bonus()">Забрать</button>
+<button onclick="showPage('gifts')"><span>🎀</span>Подарки</button>
 
- </div>
+<button onclick="showPage('stars')"><span>⭐</span>Stars</button>
 
-</section>
+<button onclick="showPage('profile')"><span>👤</span>Профиль</button>
 
-<section id="referral" class="page">
+</div>
 
- <h2>👥 Реферальная система</h2>
+<div class="section-title">Аккаунт</div>
 
- <div class="card">
+<section class="panel">
 
-  <p>Твой код приглашения:</p>
+<div class="profile">История заявок и информация об аккаунте.</div>
 
-  <h2 id="refcode">MILLOVIN</h2>
-
-  <button onclick="copyCode()">Скопировать код</button>
-
- </div>
+<button class="wide" onclick="showPage('history')">История заявок</button>
 
 </section>
 
-<section id="vip" class="page">
-
- <h2>👑 VIP-клуб</h2>
-
- <div class="card">
-
-  <h2>VIP Silver</h2>
-
-  <p class="muted">Первый уровень участника</p>
-
- </div>
-
- <div class="card">
-
-  <h2>VIP Gold</h2>
-
-  <p class="muted">Продвинутый уровень участника</p>
-
- </div>
-
-</section>
-
-<section id="profile" class="page">
-
- <h2>👤 Профиль</h2>
-
- <div class="card">
-
-  <p>Игрок Good Millovin</p>
-
-  <p>Статус: Участник</p>
-
-  <p>Валюта: GM</p>
-
- </div>
-
- <div class="card">
-
-  <h2>⚙️ Админ-панель</h2>
-
-  <p class="muted">Пока демонстрационный интерфейс.</p>
-
- </div>
-
-</section>
+<div class="footer">GOOD MILLOVIN © 2026</div>
 
 </main>
 
-<nav>
-
- <button class="active" onclick="showPage('home',this)">🏠<br>Главная</button>
-
- <button onclick="showPage('bonuses',this)">🎁<br>Бонусы</button>
-
- <button onclick="showPage('referral',this)">👥<br>Друзья</button>
-
- <button onclick="showPage('vip',this)">👑<br>VIP</button>
-
- <button onclick="showPage('profile',this)">👤<br>Профиль</button>
-
-</nav>
-
 <script>
 
-let coins=1000;
+const tg=window.Telegram.WebApp;
 
-let bonusUsed=false;
+tg.ready();
 
-function update(){
+tg.expand();
 
- document.getElementById('balance').textContent=coins;
+if(tg.initDataUnsafe && tg.initDataUnsafe.user){
 
-}
+const user=tg.initDataUnsafe.user;
 
-function earn(){
-
- coins+=10;update();
-
- alert('Ты получил 10 GM!');
+document.getElementById('username').textContent='Привет, '+(user.first_name||'пользователь')+'!';
 
 }
 
-function bonus(){
+function showPage(page){
 
- if(bonusUsed){alert('Бонус уже получен!');return;}
+const messages={
 
- coins+=100;bonusUsed=true;update();
+games:'Раздел игр: Rocket, Mines, Blackjack и Storm.',
 
- alert('Получено 100 GM!');
+cases:'Кейсы: Standard, Premium, Legendary и VIP.',
 
-}
+nft:'NFT: отправляй заявку через Telegram-бота.',
 
-function reward(){
+gifts:'Подарки: оформление заявок через Telegram-бота.',
 
- coins+=25;update();
+stars:'Telegram Stars: пополнение и заявки на вывод доступны в боте.',
 
- alert('Твой подарок: 25 GM!');
+profile:'Твой профиль и баланс Stars.',
 
-}
+history:'История заявок доступна в Telegram-боте.'
 
-function showPage(id,btn){
+};
 
- document.querySelectorAll('.page').forEach(
+tg.showPopup({
 
- p=>p.classList.remove('active'));
+title:'GOOD MILLOVIN',
 
- document.getElementById(id).classList.add('active');
+message:messages[page]||'Раздел скоро появится.',
 
- document.querySelectorAll('nav button').forEach(
+buttons:[{type:'ok'}]
 
- b=>b.classList.remove('active'));
-
- btn.classList.add('active');
+});
 
 }
-
-function copyCode(){
-
- navigator.clipboard.writeText('MILLOVIN');
-
- alert('Код скопирован!');
- }
 
 </script>
 
