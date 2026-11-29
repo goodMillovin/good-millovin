@@ -3,40 +3,39 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#10091e">
 <title>GOOD MILLOVIN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#35205e,#10091e 55%,#080611);color:white;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:85px}
-header{padding:25px 18px 15px;text-align:center}
+body{margin:0;background:radial-gradient(ellipse at top,#39205e,#10091e 55%,#080611);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:90px}
+header{text-align:center;padding:25px 15px 12px}
 .logo{font-size:27px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 18px #b35cff}
-.sub{color:#bca5df;font-size:12px;margin-top:7px}
-.balance{margin:12px 16px;padding:20px;border-radius:20px;text-align:center;background:linear-gradient(130deg,#6e31c9,#3020a0,#a52ad0);box-shadow:0 8px 30px #8c38ff55}
-.balance small{color:#e4d4ff}
+.sub{color:#c6a9ec;font-size:11px;margin-top:7px;letter-spacing:2px}
+.balance{margin:12px 15px;padding:20px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#712bd1,#3321a0,#a52ad0);box-shadow:0 8px 30px #8c38ff55}
 .balance strong{display:block;font-size:32px;margin-top:8px}
+.balance small{color:#e4d4ff}
 h2{font-size:19px;margin:22px 17px 12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px}
-.tile{border:1px solid #8e58cb66;border-radius:18px;padding:19px 10px;background:linear-gradient(145deg,#342052,#171126);text-align:center;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0005;cursor:pointer}
+.tile{border:1px solid #9255d477;border-radius:18px;padding:18px 9px;background:linear-gradient(145deg,#392253,#171126);text-align:center;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0005;cursor:pointer}
 .tile:active,button:active{transform:scale(.97)}
 .emoji{font-size:34px;margin-bottom:9px}
 .tile b{font-size:15px}
 .tile p{font-size:11px;color:#b9a5d5;margin:6px 0 0}
-.panel{margin:15px;padding:18px;border:1px solid #8e58cb66;border-radius:19px;background:#1b1229}
-button{border:0;border-radius:13px;padding:14px 18px;color:white;font-size:15px;font-weight:bold;background:linear-gradient(110deg,#8c39ff,#d02cff,#5940ff);box-shadow:0 4px 18px #9a3aff66;cursor:pointer}
-button.secondary{background:#33234a;box-shadow:none;border:1px solid #76509b}
-button:disabled{opacity:.5}
+.panel{margin:15px;padding:18px;border:1px solid #8e58cb66;border-radius:19px;background:linear-gradient(145deg,#241632,#171020)}
+button{border:0;border-radius:13px;padding:14px 18px;color:white;font-size:14px;font-weight:bold;background:linear-gradient(110deg,#8c39ff,#d02cff,#5940ff);box-shadow:0 4px 18px #9a3aff66;cursor:pointer}
+.secondary{background:#33234a;box-shadow:none;border:1px solid #76509b}
 input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;background:#100b19;color:white;margin:10px 0}
-.page{display:none}
-.page.active{display:block}
-.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#130d20;border-top:1px solid #7042a0;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.page{display:none}.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#130d20;border-top:1px solid #7042a0;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5}
 .nav button{background:transparent;box-shadow:none;padding:7px 4px;font-size:11px;color:#c5b1df}
 .nav button.active{color:#e6aaff;text-shadow:0 0 12px #c34aff}
 .back{margin:15px}
 .mines{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
 .cell{aspect-ratio:1;border-radius:9px;background:linear-gradient(145deg,#7040a6,#30204e);display:grid;place-items:center;font-size:21px;cursor:pointer}
-.result{text-align:center;color:#e5b7ff;min-height:25px;margin:12px}
+.result{text-align:center;color:#e5b7ff;min-height:25px;margin:12px 0}
+.big{text-align:center;font-size:48px;margin:20px}
 </style>
 </head>
 <body>
@@ -56,8 +55,10 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
  <div class="grid">
   <div class="tile" onclick="show('games')"><div class="emoji">🎮</div><b>Игры</b><p>Все игры</p></div>
   <div class="tile" onclick="show('cases')"><div class="emoji">🎁</div><b>Кейсы</b><p>Открывай подарки</p></div>
+  <div class="tile" onclick="show('gifts')"><div class="emoji">💝</div><b>Gifts</b><p>Подарки Telegram</p></div>
   <div class="tile" onclick="show('nft')"><div class="emoji">💎</div><b>NFT</b><p>Цифровые подарки</p></div>
   <div class="tile" onclick="show('upgrade')"><div class="emoji">⚡</div><b>Upgrade</b><p>Улучшай подарки</p></div>
+  <div class="tile" onclick="show('profile')"><div class="emoji">👤</div><b>Профиль</b><p>Твой аккаунт</p></div>
  </div>
  <h2>Ежедневный бонус</h2>
  <div class="panel">
@@ -80,7 +81,7 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
 <section class="page" id="rocket">
  <button class="secondary back" onclick="show('games')">← Назад</button>
  <div class="panel">
-  <h2>🚀 ROCKET</h2>
+  <h2>🚀 ROCKET</h2><div class="big">🚀</div>
   <div class="result" id="rocketResult">Готов к запуску?</div>
   <button onclick="rocket()">ЗАПУСТИТЬ</button>
  </div>
@@ -89,8 +90,7 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
 <section class="page" id="mines">
  <button class="secondary back" onclick="show('games')">← Назад</button>
  <div class="panel">
-  <h2>💣 MINES</h2>
-  <p>Выбери клетку. В этой демо-игре нет ставок.</p>
+  <h2>💣 MINES</h2><p>Найди звёзды и избегай бомб. Демо-режим.</p>
   <div class="mines" id="mineGrid"></div>
   <div class="result" id="mineResult"></div>
   <button onclick="newMines()">Новая игра</button>
@@ -101,22 +101,23 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
  <button class="secondary back" onclick="show('games')">← Назад</button>
  <div class="panel">
   <h2>🃏 BLACKJACK</h2>
+  <div class="big">🂡 🂱</div>
   <div class="result" id="bjResult">Набери 21 очко!</div>
-  <button onclick="blackjack()">Взять карты</button>
+  <button onclick="blackjack()">Раздать карты</button>
  </div>
 </section>
 
 <section class="page" id="storm">
  <button class="secondary back" onclick="show('games')">← Назад</button>
  <div class="panel">
-  <h2>🌪️ STORM</h2>
+  <h2>🌪️ STORM</h2><div class="big">🌪️</div>
   <div class="result" id="stormResult">Готов испытать удачу?</div>
   <button onclick="storm()">Начать</button>
  </div>
 </section>
 
 <section class="page" id="cases">
- <h2>🎁 Кейсы</h2>
+ <h2>🎁 CASES</h2>
  <div class="grid">
   <div class="tile" onclick="caseOpen('Обычный кейс')"><div class="emoji">🎁</div><b>Обычный</b></div>
   <div class="tile" onclick="caseOpen('Редкий кейс')"><div class="emoji">💜</div><b>Редкий</b></div>
@@ -126,11 +127,21 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
  <div class="result" id="caseResult"></div>
 </section>
 
+<section class="page" id="gifts">
+ <h2>💝 GIFTS</h2>
+ <div class="panel">
+  <div class="big">🎁</div>
+  <p>Здесь будут Telegram Gifts из инвентаря пользователя и проекта.</p>
+  <p>Получение и отправка подарков пока не подключены.</p>
+ </div>
+</section>
+
 <section class="page" id="upgrade">
  <h2>⚡ UPGRADE</h2>
  <div class="panel">
-  <div class="emoji">🎁 ➜ 💎</div>
-  <p>Улучшение подарков — демонстрационный режим.</p>
+  <div class="big">🎁 ➜ 💎</div>
+  <p>Улучшай Telegram Gifts и NFT.</p>
+  <p>Источники: твой инвентарь и инвентарь GOOD MILLOVIN.</p>
   <button onclick="upgrade()">УЛУЧШИТЬ</button>
   <div class="result" id="upgradeResult"></div>
  </div>
@@ -139,7 +150,7 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
 <section class="page" id="nft">
  <h2>💎 NFT</h2>
  <div class="panel">
-  <p>Отправь ссылку на свой NFT для ручной проверки владельцем проекта.</p>
+  <p>Отправь ссылку на NFT для ручной проверки владельцем проекта.</p>
   <input id="nftUrl" placeholder="Ссылка на NFT">
   <button onclick="submitNFT()">Отправить заявку</button>
   <div class="result" id="nftResult"></div>
@@ -147,8 +158,9 @@ input{width:100%;padding:14px;border:1px solid #76509b;border-radius:12px;backgr
 </section>
 
 <section class="page" id="profile">
- <h2>👤 Профиль</h2>
+ <h2>👤 PROFILE</h2>
  <div class="panel">
+  <div class="big">👤</div>
   <p>Игрок: <b id="username">Гость</b></p>
   <p>Баланс: <b><span id="profileBalance">0</span> ⭐</b></p>
   <p>GOOD MILLOVIN</p>
@@ -180,7 +192,7 @@ function show(id,btn){
  window.scrollTo(0,0);
 }
 function bonus(){
- document.getElementById('bonusResult').textContent='Бонус +10 ⭐ доступен только в демо-режиме';
+ document.getElementById('bonusResult').textContent='Бонус +10 ⭐ доступен в демонстрационном режиме. Это не реальные Telegram Stars.';
 }
 function rocket(){
  let x=(Math.random()*8+1).toFixed(2);
@@ -197,8 +209,13 @@ function newMines(){
   cell.className='cell';cell.textContent='?';
   cell.onclick=()=>{
    if(cell.textContent!=='?')return;
-   if(bombs.has(i)){cell.textContent='💣';document.getElementById('mineResult').textContent='Бомба! Начни новую игру.';}
-   else{cell.textContent='⭐';document.getElementById('mineResult').textContent='Отлично! Ты нашёл звезду.';}
+   if(bombs.has(i)){
+    cell.textContent='💣';
+    document.getElementById('mineResult').textContent='Бомба! Начни новую игру.';
+   }else{
+    cell.textContent='⭐';
+    document.getElementById('mineResult').textContent='Отлично! Ты нашёл звезду.';
+   }
   };
   grid.appendChild(cell);
  }
@@ -207,7 +224,7 @@ newMines();
 function blackjack(){
  let a=Math.floor(Math.random()*10)+2;
  let b=Math.floor(Math.random()*10)+2;
- document.getElementById('bjResult').textContent='Твои карты: '+a+' и '+b+'. Сумма: '+(a+b)+' (демо)';
+ document.getElementById('bjResult').textContent='Карты: '+a+' и '+b+'. Сумма: '+(a+b)+' (демо)';
 }
 function storm(){
  let n=Math.floor(Math.random()*100)+1;
@@ -217,14 +234,14 @@ function caseOpen(name){
  document.getElementById('caseResult').textContent=name+': демонстрационное открытие 🎁';
 }
 function upgrade(){
- document.getElementById('upgradeResult').textContent='✨ Демонстрация улучшения завершена!';
+ document.getElementById('upgradeResult').textContent='✨ Демонстрация улучшения завершена! Реальные подарки пока не подключены.';
 }
 function submitNFT(){
  let url=document.getElementById('nftUrl').value.trim();
  try{
   let parsed=new URL(url);
   if(!['http:','https:'].includes(parsed.protocol))throw new Error();
-  document.getElementById('nftResult').textContent='Ссылка принята в демо-интерфейсе. Реальная отправка не подключена.';
+  document.getElementById('nftResult').textContent='Ссылка проверена по формату. Реальная отправка заявки не подключена.';
  }catch(e){
   document.getElementById('nftResult').textContent='Введи корректную ссылку, начинающуюся с https://';
  }
